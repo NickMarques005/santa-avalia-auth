@@ -1,0 +1,212 @@
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    border-radius: 999px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    transition: background 0.2s, border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+    white-space: nowrap;
+
+    &:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+        pointer-events: none;
+    }
+}
+
+.fullWidth {
+    width: 100%;
+}
+
+.sm {
+    height: 32px;
+    padding-inline: 0.85rem;
+    font-size: 0.8rem;
+}
+
+.md {
+    height: 38px;
+    padding-inline: 1.1rem;
+    font-size: 0.9rem;
+}
+
+.lg {
+    height: 44px;
+    padding-inline: 1.4rem;
+    font-size: 1rem;
+}
+
+.filled {
+    &.primary {
+        background: #d81d1d;
+        color: #fff;
+
+        &:hover {
+            background: #ef4545;
+        }
+    }
+
+    &.neutral {
+        background: #1f2937;
+        color: #fff;
+
+        &:hover {
+            background: #111827;
+        }
+    }
+
+    &.white {
+        background: #fff;
+        color: #333;
+
+        &:hover {
+            background: #fff1f2;
+        }
+    }
+
+    &.blue {
+        background: #1d42d8;
+        color: #fff;
+
+        &:hover {
+            background: #4550ef;
+        }
+    }
+}
+
+.outlined {
+    background: transparent;
+    border: 1.5px solid;
+
+    &.primary {
+        border-color: #b91c1c;
+        color: #b91c1c;
+
+        &:hover {
+            background: #fff5f5;
+            border-color: #991b1b;
+        }
+    }
+
+    &.neutral {
+        border-color: #d1d5db;
+        color: #374151;
+
+        &:hover {
+            background: #f9fafb;
+            border-color: #9ca3af;
+        }
+    }
+
+    &.white {
+        border-color: rgba(255, 255, 255, 0.6);
+        color: #fff;
+
+        &:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #fff;
+        }
+    }
+
+    &.blue {
+        border-color: #1d42d8;
+        color: #1d42d8;
+
+        &:hover {
+            background: #e0e7ff;
+            border-color: #1a3bb8;
+        }
+    }
+}
+
+.ghost {
+    background: transparent;
+    border: 1.5px solid transparent;
+    border-radius: 8px;
+
+    &.primary {
+        color: #b91c1c;
+
+        &:hover {
+            background: #fff5f5;
+        }
+    }
+
+    &.neutral {
+        color: #6b7280;
+
+        &:hover {
+            background: #f3f4f6;
+            color: #374151;
+        }
+    }
+
+    &.white {
+        color: rgba(255, 255, 255, 0.85);
+
+        &:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+    }
+
+    &.blue {
+        color: #1d42d8;
+
+        &:hover {
+            background: #e0e7ff;
+        }
+    }
+}
+
+.glass {
+    backdrop-filter: blur(4px);
+    border: 1px solid;
+
+    &.primary {
+        background: rgba(185, 28, 28, 0.12);
+        border-color: rgba(185, 28, 28, 0.3);
+        color: #b91c1c;
+
+        &:hover {
+            background: rgba(185, 28, 28, 0.22);
+            border-color: #b91c1c;
+        }
+    }
+
+    &.neutral {
+        background: rgba(17, 24, 39, 0.08);
+        border-color: rgba(17, 24, 39, 0.18);
+        color: #374151;
+
+        &:hover {
+            background: rgba(17, 24, 39, 0.14);
+            border-color: rgba(17, 24, 39, 0.32);
+        }
+    }
+
+    &.white {
+        background: rgba(255, 255, 255, 0.15);
+        border-color: rgba(255, 255, 255, 0.32);
+        color: #fff;
+
+        &:hover {
+            background: rgba(255, 255, 255, 0.26);
+            border-color: rgba(255, 255, 255, 0.6);
+        }
+    }
+
+    &.blue {
+        background: rgba(29, 66, 216, 0.12);
+        border-color: rgba(29, 66, 216, 0.3);
+        color: #1d42d8;
+
+        &:hover {
+            background: rgba(29, 66, 216, 0.22);
+            border-color: #1d42d8;
+        }
+    }
+}

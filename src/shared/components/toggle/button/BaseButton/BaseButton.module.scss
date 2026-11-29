@@ -1,0 +1,66 @@
+.baseContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e9253c;
+  border-radius: 40px;
+  width: 100%;
+  padding-block: 1rem;
+  border: 1px solid #ffdada;
+  transition: all 0.2s ease;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.containerHover {
+  &:hover {
+    background: #fb344b;
+  }
+}
+
+.disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.disabledHoverOverride {
+  &:hover {
+    transform: none;
+  }
+}
+
+.baseLabel {
+  font-size: 16px;
+  font-weight: 500;
+  color: white;
+}
+
+.outlined {
+  background: white;
+  color: #e9253c;
+  border: 1.5px solid #e9253c;
+
+  .baseLabel {
+    color: #e9253c;
+  }
+
+  &:hover {
+    transform: scale(1.02);
+    background: #ffecec;
+  }
+}
+
+.danger {
+  background: linear-gradient(90deg, #ff3b3b, #b30000);
+  border: 1.5px solid #ff3b3b;
+
+  .baseLabel {
+    color: white;
+  }
+
+  &:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 0 3px rgba(255, 59, 59, 0.3);
+    background: linear-gradient(90deg, #ff4d4d, #cc0000);
+  }
+}

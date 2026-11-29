@@ -1,0 +1,87 @@
+.layoutWrapper {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.gradientRed {
+  background: linear-gradient(180deg, #ffedf1 0%, transparent 20%);
+}
+
+.gradientAdmin {
+  background: linear-gradient(180deg, #e8eaff 0%, transparent 20%);
+}
+
+.contentWrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  width: 100%;
+  min-height: 0;
+
+  @include is-tablet-large-down {
+    flex-direction: column;
+  }
+}
+
+.formSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  background-color: #f9fdff;
+  box-shadow: 2px 0 40px rgba(0, 0, 0, 0.08);
+  z-index: 2;
+  flex: 1;
+
+  @include is-tablet-large-down {
+    box-shadow: 0 2px 40px rgba(0, 0, 0, 0.08);
+  }
+}
+
+.formSectionMobile {
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.formMain {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  width: clamp(270px, 90%, 370px);
+  padding-block: 1.5rem;
+
+  @include is-mobile-large-down {
+    align-items: flex-start;
+    padding-block: 2rem;
+  }
+}
+
+.backgroundSection {
+  flex: 1.25;
+  min-width: 0;
+  position: relative;
+  overflow: hidden;
+
+  @include is-tablet-large-down {
+    flex: unset;
+    width: 100%;
+    min-height: 460px;
+    height: 560px;
+  }
+
+  @include is-mobile-large-down {
+    position: absolute;
+    top: 0;
+    left: 0;
+    flex: unset;
+    width: 100%;
+    height: 400px;
+    min-height: unset;
+    flex-shrink: 0;
+    order: -1;
+  }
+}

@@ -1,0 +1,26 @@
+.titleContainer {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  gap: 0.5rem;
+
+  @include is-tablet-down {
+    text-align: center;
+  }
+}
+
+.title {
+  font-size: clamp(1.125rem, 5vw, 1.5rem);
+  color: rgb(55, 55, 55);
+  font-weight: 600;
+}
+
+.subTitle {
+  color: #999191;
+  font-size: clamp(0.75rem, 3vw, 0.875rem);
+  text-align: justify;
+
+  @include is-tablet-down {
+    text-align: center;
+  }
+}

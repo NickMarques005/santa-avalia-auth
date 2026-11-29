@@ -1,0 +1,128 @@
+import { SignInFormProps } from './types';
+import ExplanationBlock from '@/shared/components/explanation/ExplanationBlock';
+import FormInputField from '@/shared/components/input/FormInputField';
+import AuthButton from '@/shared/components/toggle/button/AuthButton';
+import AuthPaths from '@/features/auth/constants/paths/authPaths';
+
+import styles from './SignInForm.module.scss';
+
+import { RememberMeAndForgot } from '@/features/auth/components/RememberMeAndForgot';
+import { SingleSignOnContainer } from '@/features/auth/components/SingleSignOnContainer';
+import { AuthPromptRedirect } from '@/features/auth/components/AuthPromptRedirect';
+import { useSignInForm } from '../../hooks/useSignInForm';
+import { useSignInHandler } from '@/features/auth/hooks/useSignInHandler';
+import { useProviderRedirect } from '@/features/auth/hooks/redirect/useProviderRedirect';
+import { useGetRedirectResult } from '@/features/auth/hooks/redirect/useGetRedirectResult';
+import BaseForm from '@/shared/components/form/BaseForm';
+import { USER_ROLE_LABEL } from '@/shared/types/auth/userRole.types';
+import { FaEnvelope, FaEye, FaEyeSlash, FaKey } from 'react-icons/fa6';
+
+const SignInForm = (props: SignInFormProps) => {
+  const signInLogic = useSignInHandler();
+  const { redirectLoading, completePopupSSO } = useGetRedirectResult({
+    action: "signIn"
+  });
+  const { startGoogleRedirect, startMicrosoftRedirect, startUnisantaRedirect } =
+    useProviderRedirect(completePopupSSO);
+
+  const formHandler = useSignInForm({ signIn: signInLogic.signIn, userRole: props.userRole });
+
+  const isProviderLoading = redirectLoading;
+  const isSignInLoading = signInLogic.signInLoading.loading || isProviderLoading;
+
+  const roleLabel = USER_ROLE_LABEL[props.userRole ?? ""] ?? "funcionário";
+  const passwordRightIcon = formHandler.showPasswords.password ? FaEye : FaEyeSlash;
+
+  return (
+    <BaseForm
+      onSubmit={() => formHandler.handleSignInSubmit()}
+      className={styles.container}
+    >
+      <div className={styles.titleContainer}>
+        <ExplanationBlock
+          title="Bem-vindo de volta"
+          subTitle={`Entrando como ${roleLabel}`}
+          variant="light"
+          size="lg"
+          align="center"
+        />
+      </div>
+
+      <div className={styles.inputsContainer}>
+        <FormInputField
+          id="email"
+          type="email"
+          placeholder="Email"
+          value={formHandler.signInForm.email}
+          onChange={formHandler.handleInputChange('email')}
+          leftIcon={FaEnvelope}
+          iconColor="rgba(168, 221, 240, 0.6)"
+          disabled={isSignInLoading}
+          errorMessage={formHandler.signInFormErrors.email}
+          errorMessagePosition="left"
+          onBlur={() => formHandler.signInFormInputFieldValidation('email')}
+          theme="ocean"
+        />
+
+        <FormInputField
+          id="password"
+          type={formHandler.showPasswords.password ? 'text' : 'password'}
+          placeholder="Senha"
+          value={formHandler.signInForm.password}
+          onChange={formHandler.handleInputChange('password')}
+          leftIcon={FaKey}
+          iconColor="rgba(168, 221, 240, 0.6)"
+          rightIcon={passwordRightIcon}
+          onRightIconPress={() => formHandler.togglePasswordVisibility('password')}
+          disabled={isSignInLoading}
+          errorMessage={formHandler.signInFormErrors.password}
+          onBlur={() => formHandler.signInFormInputFieldValidation('password')}
+          theme="ocean"
+          errorMessagePosition="left"
+        />
+
+        <RememberMeAndForgot
+          loading={isSignInLoading}
+          remember={formHandler.signInForm.rememberMe}
+          onToggleRemember={formHandler.handleToggleRememberMe}
+          forgotPasswordPath={props.forgotPasswordPath}
+          userRole={props.userRole}
+          variant="light"
+        />
+      </div>
+
+      <div className={styles.submitContainer}>
+        <AuthButton
+          type="submit"
+          textLabel="Continuar"
+          userRole={props.userRole}
+          variant="ocean"
+          disabled={isProviderLoading}
+          loading={signInLogic.signInLoading.loading}
+        />
+      </div>
+
+      <div className={styles.footerContainer}>
+        <SingleSignOnContainer
+          onGoogleSignIn={startGoogleRedirect}
+          onMicrosoftSignIn={startMicrosoftRedirect}
+          onUnisantaSignIn={startUnisantaRedirect}
+          userRole={props.userRole}
+          loading={isSignInLoading}
+          textType="light"
+          variant="ocean"
+          mode={"signIn"}
+        />
+        <AuthPromptRedirect
+          promptText="Não tem uma conta?"
+          linkText="Cadastre-se"
+          to={AuthPaths.SIGNUP}
+          userRole={props.userRole}
+          promptType="ocean"
+        />
+      </div>
+    </BaseForm>
+  );
+};
+
+export default SignInForm;

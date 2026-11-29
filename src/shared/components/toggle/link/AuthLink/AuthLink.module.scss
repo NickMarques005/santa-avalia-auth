@@ -1,0 +1,68 @@
+.authLink {
+  color: #aa9292;
+  font-size:  0.875rem;
+  cursor: pointer;
+  transition: color 0.25s ease;
+
+  &:hover {
+    color: #8c7b7b;
+  }
+}
+
+.admin {
+  color: #2353e1;
+
+  &:hover {
+    color: #5980f4;
+  }
+}
+
+.adminLight {
+  color: #c1d0fe;
+
+  &:hover {
+    color: #dfe7fc;
+  }
+}
+
+.default {
+  color: #e12326;
+
+  &:hover {
+    color: #f45959;
+  }
+}
+
+.defaultLight {
+  color: #f18587;
+
+  &:hover {
+    color: #f4adad;
+  }
+}
+
+.prompt {
+  text-decoration: underline;
+  font-weight: 500;
+}
+
+.customWhite {
+  font-weight: 500;
+  color: rgb(198, 198, 198);
+
+  &:hover {
+    color: rgb(224, 223, 223);
+  }
+}
+
+.customLight {
+  color: #fff4f4;
+  font-weight: 500;
+  transition: color 0.25s ease, text-shadow 0.25s ease;
+
+  &:hover {
+    color: #ff2323;
+    text-shadow: 0 0 12px rgba(232, 61, 61, 0.4);
+    text-decoration: underline;
+  }
+}

@@ -1,0 +1,47 @@
+.logoContainer {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.logoContainer.custom-presentation img {
+  width: 8.8rem;
+  height: 8.8rem;
+}
+
+.logoImage {
+  object-fit: contain;
+}
+
+.logoLabel {
+  font-family: $font-logo;
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  background: linear-gradient(90deg, #a3405a 0%, #b30000 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.logoLabel.custom-white {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: white;
+}
+
+.logoLinkWrapper {
+  text-decoration: none;
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.resetButton {
+  all: unset;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}

@@ -1,0 +1,67 @@
+.auth-container {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.custom-admin-background {
+    background: linear-gradient(-30deg, #1e3e68, #200749);
+}
+
+.custom-default-background{
+    background: linear-gradient(-30deg, #681e21, #4f1d51);
+}
+
+.custom-success-background {
+    background: linear-gradient(125deg, #a54246, #802020);
+}
+
+.custom-error-background {
+    background: linear-gradient(125deg, #723335, #3f0c1e);
+}
+
+.auth-content-container {
+    height: 80%;
+    width: 100%;
+    display:flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.sign-up-content-container {
+    flex-grow: 1;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+}
+
+.sign-up-form-section-container{
+    display: flex;
+    flex-direction: column;
+    width: 48%;
+    min-width: 38rem;
+}
+
+.sign-up-background-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+    height: 100%;
+    background: linear-gradient(60deg, #F0F9FF, #FFF9F9);
+}
+
+.authentication-card{
+    display: flex;
+    position: relative;
+    padding: 20px;
+    border-radius: 15px;
+    background: linear-gradient(90deg, #FFF9F9, #F0F9FF);
+    justify-content: space-between;
+    justify-content: center;
+    align-items: center;
+    box-shadow: rgba(158, 139, 141, 0.7) 0px 20px 60px 2px, rgba(0, 0, 0, 0.3) 0px 15px 30px -15px;
+}

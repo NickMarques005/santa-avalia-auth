@@ -1,0 +1,421 @@
+$card-radius: 16px;
+
+$text-primary:   rgba(230, 245, 255, 0.96);
+$text-secondary: rgba(185, 215, 245, 0.75);
+$text-muted:     rgba(167, 201, 234, 0.7);
+
+$border-default: rgba(140, 190, 255, 0.13);
+$border-top:     rgba(180, 220, 255, 0.28);
+$surface-hover:  rgba(255, 255, 255, 0.055);
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.6rem, 1.3vh, 0.9rem);
+  width: 100%;
+}
+
+.card {
+  position: relative;
+  background: rgba(6, 16, 36, 0.68);
+  backdrop-filter: blur(24px) saturate(1.7) brightness(1.08);
+  -webkit-backdrop-filter: blur(24px) saturate(1.7) brightness(1.08);
+  border: 1px solid $border-default;
+  border-top: 1px solid $border-top;
+  border-radius: $card-radius;
+  box-shadow:
+    0 6px 32px rgba(0, 8, 24, 0.55),
+    0 1px 0 rgba(180, 220, 255, 0.1) inset,
+    0 -1px 0 rgba(0, 0, 0, 0.25) inset;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.65rem, 1.4vh, 1rem);
+  padding: clamp(0.95rem, 2vh, 1.35rem) clamp(1rem, 2vw, 1.4rem);
+  pointer-events: none;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(
+      135deg,
+      rgba(96, 165, 250, 0.07) 0%,
+      rgba(59, 130, 246, 0.02) 45%,
+      transparent 70%
+    );
+    pointer-events: none;
+  }
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cardIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(30px, 3.8vh, 36px);
+  height: clamp(30px, 3.8vh, 36px);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  color: rgba(147, 197, 253, 0.9);
+  flex-shrink: 0;
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.cardTitle {
+  font-size: clamp(0.78rem, 1.55vh, 0.92rem);
+  font-weight: 700;
+  color: $text-primary;
+  letter-spacing: 0.01em;
+  flex: 1;
+}
+
+.onlinePill {
+  display: flex;
+  align-items: center;
+  gap: 0.32rem;
+  font-size: clamp(0.62rem, 1.2vh, 0.72rem);
+  font-weight: 600;
+  color: #93c5fd;
+  background: rgba(96, 165, 250, 0.14);
+  border: 1px solid rgba(96, 165, 250, 0.26);
+  border-radius: 20px;
+  padding: 0.15rem 0.52rem;
+}
+
+.onlineDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #60a5fa;
+  box-shadow: 0 0 7px rgba(96, 165, 250, 0.7);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.55; transform: scale(0.78); }
+}
+
+.avatarSection {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.avatarStack {
+  display: flex;
+  flex-direction: row-reverse;
+
+  & > * { margin-left: -10px; }
+  & > *:last-child { margin-left: 0; }
+}
+
+.avatar {
+  width: clamp(28px, 3.8vh, 34px);
+  height: clamp(28px, 3.8vh, 34px);
+  border-radius: 50%;
+  border: 2px solid rgba(16, 34, 64, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(0.52rem, 1vh, 0.62rem);
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.94);
+  position: relative;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.avatarOnline  { opacity: 1; }
+.avatarOffline { opacity: 0.38; filter: grayscale(0.75) brightness(0.75); }
+
+.avatarBadge {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #60a5fa;
+  border: 1.5px solid rgba(8, 24, 52, 0.95);
+  box-shadow: 0 0 6px rgba(96, 165, 250, 0.7);
+}
+
+.avatarMore {
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(185, 215, 245, 0.6);
+  font-size: clamp(0.5rem, 0.96vh, 0.6rem);
+  font-weight: 700;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.avatarSubtext {
+  font-size: clamp(0.62rem, 1.15vh, 0.72rem);
+  font-weight: 500;
+  color: $text-muted;
+}
+
+.evaluatorList {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.28rem, 0.7vh, 0.4rem);
+}
+
+.evaluatorRow {
+  display: flex;
+  align-items: center;
+  gap: 0.46rem;
+  padding: clamp(0.32rem, 0.75vh, 0.44rem) clamp(0.42rem, 0.9vw, 0.58rem);
+  border-radius: 10px;
+  background: $surface-hover;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.evalAvatar {
+  width: clamp(22px, 3vh, 28px);
+  height: clamp(22px, 3vh, 28px);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.evalInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.06rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.evalName {
+  font-size: clamp(0.66rem, 1.25vh, 0.76rem);
+  font-weight: 600;
+  color: $text-secondary;
+}
+
+.evalStatus {
+  font-size: clamp(0.56rem, 1.05vh, 0.64rem);
+  font-weight: 500;
+
+  &.statusOnline { color: #93c5fd; }
+  &.statusIdle   { color: $text-muted; }
+}
+
+.evalActivity {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+}
+
+.activityBar {
+  width: 3px;
+  border-radius: 2px;
+  background: rgba(96, 165, 250, 0.8);
+  animation: equalize 1s ease-in-out infinite alternate;
+
+  &:nth-child(2) { animation-duration: 0.7s; }
+  &:nth-child(3) { animation-duration: 1.3s; }
+}
+
+@keyframes equalize {
+  from { height: 3px;  opacity: 0.45; }
+  to   { height: 13px; opacity: 1; }
+}
+
+.eventLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.38rem;
+  font-size: clamp(0.62rem, 1.18vh, 0.72rem);
+  font-weight: 600;
+  color: $text-muted;
+  background: $surface-hover;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 8px;
+  padding: clamp(0.3rem, 0.7vh, 0.42rem) clamp(0.52rem, 1.1vw, 0.68rem);
+}
+
+.metricsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(0.38rem, 0.85vh, 0.55rem);
+}
+
+.metricItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.06rem;
+  background: $surface-hover;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 10px;
+  padding: clamp(0.36rem, 0.82vh, 0.52rem) clamp(0.5rem, 1.1vw, 0.65rem);
+}
+
+.metricValue {
+  font-size: clamp(1.1rem, 2.4vh, 1.4rem);
+  font-weight: 800;
+  color: $text-primary;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.metricLabel {
+  font-size: clamp(0.6rem, 1.1vh, 0.68rem);
+  font-weight: 500;
+  color: $text-muted;
+  line-height: 1.3;
+}
+
+.metricDelta {
+  font-size: clamp(0.56rem, 1.04vh, 0.64rem);
+  font-weight: 700;
+  border-radius: 5px;
+  padding: 0.06rem 0.26rem;
+  align-self: flex-start;
+  margin-top: 0.22rem;
+
+  &.deltaPos {
+    color: #93c5fd;
+    background: rgba(96, 165, 250, 0.15);
+    border: 1px solid rgba(96, 165, 250, 0.24);
+  }
+  &.deltaNeg {
+    color: #fca5a5;
+    background: rgba(248, 113, 113, 0.13);
+    border: 1px solid rgba(248, 113, 113, 0.2);
+  }
+}
+
+.chartSection {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.32rem, 0.75vh, 0.48rem);
+}
+
+.chartLabel {
+  font-size: clamp(0.6rem, 1.1vh, 0.68rem);
+  font-weight: 600;
+  color: $text-muted;
+  letter-spacing: 0.01em;
+}
+
+.chartBars {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: clamp(44px, 6vh, 58px);
+}
+
+.chartBarWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  flex: 1;
+  height: 100%;
+  justify-content: flex-end;
+}
+
+.chartBar {
+  width: 100%;
+  border-radius: 3px 3px 2px 2px;
+  background: rgba(96, 165, 250, 0.1);
+  border: 1px solid rgba(96, 165, 250, 0.1);
+  min-height: 3px;
+  transition: height 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.chartBarActive {
+  background: linear-gradient(180deg, #60a5fa 0%, #2563eb 100%);
+  border-color: rgba(96, 165, 250, 0.5);
+  box-shadow: 0 0 10px rgba(96, 165, 250, 0.4);
+}
+
+.chartBarLabel {
+  font-size: clamp(0.5rem, 0.92vh, 0.58rem);
+  font-weight: 500;
+  color: $text-muted;
+}
+
+@include is-tablet-large-down {
+  .card {
+    gap: clamp(0.45rem, 1vh, 0.65rem);
+    padding: clamp(0.65rem, 1.4vh, 0.9rem) clamp(0.7rem, 1.5vw, 1rem);
+  }
+
+  .cardIcon {
+    width: 26px;
+    height: 26px;
+
+    svg { width: 13px; height: 13px; }
+  }
+
+  .cardTitle {
+    font-size: 0.72rem;
+  }
+
+  .onlinePill {
+    font-size: 0.58rem;
+    padding: 0.12rem 0.4rem;
+  }
+
+  .avatar {
+    width: 26px;
+    height: 26px;
+  }
+
+  .avatarSubtext {
+    font-size: 0.58rem;
+  }
+
+  .evaluatorRow {
+    padding: 0.28rem 0.42rem;
+  }
+
+  .evalName {
+    font-size: 0.6rem;
+  }
+
+  .evalStatus {
+    font-size: 0.52rem;
+  }
+
+  .metricValue {
+    font-size: 1rem;
+  }
+
+  .metricLabel {
+    font-size: 0.56rem;
+  }
+
+  .metricDelta {
+    font-size: 0.52rem;
+  }
+
+  .chartBars {
+    height: clamp(36px, 4.5vh, 46px);
+  }
+
+  .chartBarLabel {
+    font-size: 0.46rem;
+  }
+
+  .eventLabel {
+    font-size: 0.58rem;
+    padding: 0.26rem 0.48rem;
+  }
+}

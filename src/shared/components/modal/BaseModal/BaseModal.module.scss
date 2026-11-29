@@ -1,0 +1,20 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+  width: 90%;
+
+  &.sm { max-width: 400px; }
+  &.md { max-width: 600px; }
+  &.lg { max-width: 800px; }
+}

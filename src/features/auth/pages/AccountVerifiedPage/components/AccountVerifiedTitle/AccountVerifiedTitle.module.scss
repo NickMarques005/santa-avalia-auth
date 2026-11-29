@@ -1,0 +1,19 @@
+.titleContainer {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  gap: $spacing-2xs;
+  padding-inline: $spacing-lg;
+}
+
+.title {
+  font-size: clamp(1.125rem, 5vw, 1.5rem);
+  font-weight: 600;
+  color: rgb(55, 55, 55);
+}
+
+.subTitle {
+  color: #999191;
+  font-size: clamp(0.75rem, 3vw, 0.875rem);
+  text-align: center;
+}

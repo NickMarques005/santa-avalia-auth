@@ -1,0 +1,63 @@
+{
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+    "target": "ES2022",
+    "useDefineForClassFields": true,
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "module": "ESNext",
+    "skipLibCheck": true,
+    /* Bundler mode */
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "isolatedModules": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+    "jsx": "react-jsx",
+    /* Linting */
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedSideEffectImports": true,
+    "baseUrl": "./src",
+    "paths": {
+      "@/*": [
+        "./*"
+      ],
+      // Diretório da aplicação base
+      "@app/*": ["./app/*"],
+      "@providers/*": ["./app/providers/*"],
+      "@router/*": ["./app/router/*"],
+
+      // Funcionalidades específicas
+      "@features/*": ["./features/*"],
+      "@desktop-feature/*": ["./features/desktop/*"],
+      "@evaluation-feature/*": ["./features/evaluation/*"],
+      "@form-builder-feature/*": ["./features/form-builder/*"],
+      "@auth-feature/*": ["./features/auth/*"],
+      "@error-feature/*": ["./features/error/*"],
+      "@main-feature/*": ["./features/main/*"],
+      "@settings-feature/*": ["./features/settings/*"],
+      "@wait-feature/*": ["./features/wait/*"],
+
+
+      // Recursos
+      "@resources/*": ["./resources/*"],
+
+      // Elementos reutilizáveis
+      "@shared/*": ["./shared/*"],
+      "@shared-components/*": ["./shared/components/*"],
+      "@shared-hooks/*": ["./shared/hooks/*"],
+      "@shared-styles/*": ["./shared/styles/*"],
+      "@shared-types/*": ["./shared/types/*"],
+      "@shared-utils/*": ["./shared/utils/*"]
+    },
+  },
+  "include": [
+    "src"
+  ]
+}

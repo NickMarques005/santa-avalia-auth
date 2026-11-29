@@ -1,0 +1,23 @@
+.promptContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+}
+
+.promptText {
+  font-size: $font-size-sm;
+}
+
+.defaultText {
+  color: #555;
+}
+
+.lightText {
+  color: rgb(198, 198, 198);
+}
+
+.oceanText {
+  color: rgb(198, 198, 198);
+}

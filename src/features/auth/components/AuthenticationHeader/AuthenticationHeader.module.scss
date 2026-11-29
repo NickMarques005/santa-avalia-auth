@@ -1,0 +1,98 @@
+.headerContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.05);
+  z-index: 10;
+
+  &.mobileHeader {
+    padding: 0px;
+
+    .wrapper {
+      flex-direction: column;
+      padding: 0px;
+      gap: 0px;
+    }
+
+    .mainContent {
+      padding: $spacing-sm;
+      flex-direction: column;
+      flex: 1;
+      width: 100%;
+      align-items: center;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .subHeaderContent {
+      flex: 1;
+      width: 100%;
+      background-color: rgba(255, 255, 255, 0.030);
+    }
+  }
+}
+
+.wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: $max-screen-width;
+  padding: $spacing-sm;
+  gap: $spacing-md;
+
+  &.onlyMainContent {
+    justify-content: center;
+  }
+}
+
+.mainContent {
+  display: flex;
+  padding: 0px;
+  justify-content: center;
+}
+
+.headerBackgroundAdmin {
+  background-color: rgba(0, 4, 36, 0.25);
+}
+
+.headerBackgroundDefault {
+  background-color: rgba(27, 0, 0, 0.25);
+}
+
+.subHeaderContent {
+  display: flex;
+}
+
+.chooseRoleMobile {
+  @include buttonResetBase;
+  width: 100%;
+  color: rgb(222, 222, 222);
+  text-align: center;
+  padding-block: $spacing-xs;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  padding-block: $spacing-sm;
+  font-size: $font-size-sm;
+
+  &:hover {
+    color: white;
+  }
+
+  &.default {
+    background-color: rgba(177, 64, 64, 0.85);
+
+    &:hover {
+      background-color: rgba(168, 47, 57, 0.85);
+    }
+  }
+
+  &.admin {
+    background-color: rgba(64, 73, 177, 0.85);
+
+    &:hover {
+      background-color: rgba(47, 79, 168, 0.85);
+    }
+  }
+}

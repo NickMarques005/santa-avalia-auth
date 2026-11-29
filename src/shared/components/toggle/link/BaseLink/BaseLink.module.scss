@@ -1,0 +1,52 @@
+.container {
+}
+
+.toggle {
+  cursor: pointer;
+  background: linear-gradient(90deg, #7b2629, #47246a);
+  border-radius: 5rem;
+  padding: 10px;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: linear-gradient(90deg, #a3383c, #582e82);
+
+    .link {
+      color: rgb(255, 233, 233);
+      opacity: 1;
+    }
+  }
+}
+
+.link {
+  cursor: pointer;
+  text-decoration: none;
+  opacity: 0.7;
+
+  &:hover {
+    opacity: 1;
+  }
+}
+
+.light {
+  color: #c66060;
+
+  &:hover {
+    color: #fbb6b6;
+
+  }
+}
+
+.white {
+  color: white;
+}
+
+.customCircularFilledGray {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  width: 3rem;
+  height: 3rem;
+  background-color: #cbc8c8;
+}

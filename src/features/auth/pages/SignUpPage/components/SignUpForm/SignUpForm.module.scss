@@ -1,0 +1,57 @@
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1.5rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.titleContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 0.5rem;
+  align-self: center;
+}
+
+.inputsContainer {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: $spacing-sm;
+}
+
+.submitContainer {
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 0.25rem;
+}
+
+.legalNotice {
+  margin: -0.5rem 0 0;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  text-align: center;
+  opacity: 0.75;
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+  }
+}
+
+.footerContainer {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+}
+
+@include is-mobile-large-down {
+  .titleContainer {
+    max-width: 280px;
+    align-self: flex-start;
+  }
+}
