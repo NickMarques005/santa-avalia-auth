@@ -8,6 +8,12 @@ import fs from "fs";
 const HOST = "auth.santa-avalia-test.com";
 const PORT = 8443;
 
+// Certificados do HTTPS local (fora do repo). Só existem na máquina de dev; no build de deploy ficam de fora.
+const devHttps = (host: string) => {
+  const file = (kind: string) => path.resolve(__dirname, `../../certs/${host}-${kind}.pem`);
+  return fs.existsSync(file("key")) ? { key: fs.readFileSync(file("key")), cert: fs.readFileSync(file("cert")) } : undefined;
+};
+
 export default defineConfig({
   plugins: [
     react(),
@@ -26,14 +32,7 @@ export default defineConfig({
   },
 
   server: {
-    https: {
-      key: fs.readFileSync(
-        path.resolve(__dirname, "../../certs/auth.santa-avalia-test.com-key.pem"),
-      ),
-      cert: fs.readFileSync(
-        path.resolve(__dirname, "../../certs/auth.santa-avalia-test.com-cert.pem"),
-      ),
-    },
+    https: devHttps("auth.santa-avalia-test.com"),
     host: HOST,
     port: PORT,
     hmr: {
