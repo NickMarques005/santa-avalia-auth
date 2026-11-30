@@ -1,6 +1,6 @@
 import { lazy } from "react";
 import { RouteObject, Navigate, Outlet } from "react-router-dom";
-import AuthPaths from "@/features/auth/constants/paths/authPaths";
+import AuthPaths from "@/shared/constants/paths/authPaths";
 import ProtectedAuthRoute from "../protected/ProtectedAuthRoute";
 
 const SignInPage = lazy(() => import("@/features/auth/pages/SignInPage"));

@@ -1,9 +1,8 @@
-// src/shared/hooks/auth/useSignUpLogic.ts
 import { useNavigate } from "react-router-dom";
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 import { useAuthService } from "@/features/auth/hooks/useAuthService";
 import { useUserRole } from "@/app/contexts/auth/UserRoleContext";
-import AuthPaths from "@/features/auth/constants/paths/authPaths";
+import AuthPaths from "@/shared/constants/paths/authPaths";
 import { useLoading } from "@/shared/hooks/loading/useLoading";
 import { SignUpFormState } from "@/features/auth/types/authForm.types";
 import { Request_SignUpArgs } from "@/features/auth/types/authService.types";

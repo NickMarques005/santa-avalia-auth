@@ -1,4 +1,3 @@
-// hooks/auth/useProviderAuthHandler.ts
 import { useRequestToast } from "@/shared/hooks/toast/useRequestToast";
 import { useUserRole } from "@/app/contexts/auth/UserRoleContext";
 import { UseMutateAsyncFunction } from "@tanstack/react-query";

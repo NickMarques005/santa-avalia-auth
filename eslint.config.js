@@ -20,4 +20,21 @@ export default tseslint.config([
       globals: globals.browser,
     },
   },
+  // Camadas: shared/ e resources/ são a base do app e não conhecem as features.
+  {
+    files: ['src/shared/**/*.{ts,tsx}', 'src/resources/**/*.{ts,tsx}'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              group: ['@/features/*', '**/features/*'],
+              message: 'shared/ e resources/ não importam features/. Mova o tipo/componente para shared/ (ou o uso para a feature).',
+            },
+          ],
+        },
+      ],
+    },
+  },
 ])

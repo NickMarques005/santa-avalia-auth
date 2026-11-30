@@ -2,11 +2,11 @@ import { SignInFormProps } from './types';
 import ExplanationBlock from '@/shared/components/explanation/ExplanationBlock';
 import FormInputField from '@/shared/components/input/FormInputField';
 import AuthButton from '@/shared/components/toggle/button/AuthButton';
-import AuthPaths from '@/features/auth/constants/paths/authPaths';
+import AuthPaths from '@/shared/constants/paths/authPaths';
 
 import styles from './SignInForm.module.scss';
 
-import { RememberMeAndForgot } from '@/features/auth/components/RememberMeAndForgot';
+import { RememberMeAndForgot } from '@/features/auth/pages/SignInPage/components/RememberMeAndForgot';
 import { SingleSignOnContainer } from '@/features/auth/components/SingleSignOnContainer';
 import { AuthPromptRedirect } from '@/features/auth/components/AuthPromptRedirect';
 import { useSignInForm } from '../../hooks/useSignInForm';

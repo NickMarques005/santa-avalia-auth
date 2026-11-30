@@ -1,4 +1,4 @@
-import AuthPaths from "@/features/auth/constants/paths/authPaths";
+import AuthPaths from "@/shared/constants/paths/authPaths";
 import { useLocation, useNavigate } from "react-router-dom";
 
 interface NavigateOptions {
@@ -9,23 +9,16 @@ interface NavigateOptions {
 }
 
 /**
- * Hook de navegação
- * Inclui funções para:
- * - Navegação SPA via React Router (push/replace)
- * - Navegação forçada com recarregamento completo (hard reload)
- * - Abrir nova aba/janela (external)
+ * Navegação: SPA via React Router (push/replace), recarregamento completo (hard reload)
+ * e abertura em nova aba (external).
  */
 export const useNavigationHelper = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
   /**
-   * Navegação SPA dentro do app usando React Router.
-   * Usa push (replace=false) por padrão para manter histórico.
-   * Use replace=true para substituir rota atual (ex: após login).
-   *
-   * @param path Rota para navegar, ex: "/dashboard"
-   * @param options Configurações extras: replace, state
+   * Navegação SPA. Usa push por padrão para manter o histórico; `replace: true` substitui a rota
+   * atual (ex.: depois do login).
    */
   const navigateTo = (path: string, options?: NavigateOptions) => {
     navigate(path, {

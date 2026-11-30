@@ -1,4 +1,4 @@
-import AuthPaths from "@/features/auth/constants/paths/authPaths";
+import AuthPaths from "@/shared/constants/paths/authPaths";
 import { useNavigationHelper } from "@/shared/hooks/navigation/helper/useNavigationHelper";
 
 export const useAuthNavigation = () => {

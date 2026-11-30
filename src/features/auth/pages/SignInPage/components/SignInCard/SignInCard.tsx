@@ -1,4 +1,4 @@
-import AuthPaths from "@/features/auth/constants/paths/authPaths";
+import AuthPaths from "@/shared/constants/paths/authPaths";
 import { SignInCardProps } from "./types";
 import SignInForm from "../SignInForm";
 import styles from "./SignInCard.module.scss";

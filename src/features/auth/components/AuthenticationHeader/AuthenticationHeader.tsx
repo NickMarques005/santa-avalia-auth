@@ -5,8 +5,8 @@ import { AuthenticationHeaderProps } from "./types";
 import clsx from "clsx";
 import { useUserRole } from "@/app/contexts/auth/UserRoleContext";
 import { UserRole } from "@/shared/types/auth/userRole.types";
-import useChooseRolePopover from "../../hooks/useChooseRolePopover";
-import ChooseRolePopover from "../ChooseRolePopover";
+import useChooseRolePopover from "./hooks/useChooseRolePopover";
+import ChooseRolePopover from "./_parts/ChooseRolePopover";
 import MainButton from "@/shared/components/toggle/button/MainButton";
 import { CompleteMainAppPaths } from "@/features/auth/constants/paths/mainAppPaths";
 
