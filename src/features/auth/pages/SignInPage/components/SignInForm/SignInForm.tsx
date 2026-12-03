@@ -15,7 +15,7 @@ import { useProviderRedirect } from '@/features/auth/hooks/redirect/useProviderR
 import { useGetRedirectResult } from '@/features/auth/hooks/redirect/useGetRedirectResult';
 import BaseForm from '@/shared/components/form/BaseForm';
 import { USER_ROLE_LABEL } from '@/shared/types/auth/userRole.types';
-import { FaEnvelope, FaEye, FaEyeSlash, FaKey } from 'react-icons/fa6';
+import { LuMail, LuEye, LuEyeOff, LuKeyRound } from 'react-icons/lu';
 
 const SignInForm = (props: SignInFormProps) => {
   const signInLogic = useSignInHandler();
@@ -31,7 +31,7 @@ const SignInForm = (props: SignInFormProps) => {
   const isSignInLoading = signInLogic.signInLoading.loading || isProviderLoading;
 
   const roleLabel = USER_ROLE_LABEL[props.userRole ?? ""] ?? "funcionário";
-  const passwordRightIcon = formHandler.showPasswords.password ? FaEye : FaEyeSlash;
+  const passwordRightIcon = formHandler.showPasswords.password ? LuEye : LuEyeOff;
 
   return (
     <BaseForm
@@ -55,7 +55,7 @@ const SignInForm = (props: SignInFormProps) => {
           placeholder="Email"
           value={formHandler.signInForm.email}
           onChange={formHandler.handleInputChange('email')}
-          leftIcon={FaEnvelope}
+          leftIcon={LuMail}
           iconColor="rgba(168, 221, 240, 0.6)"
           disabled={isSignInLoading}
           errorMessage={formHandler.signInFormErrors.email}
@@ -70,7 +70,7 @@ const SignInForm = (props: SignInFormProps) => {
           placeholder="Senha"
           value={formHandler.signInForm.password}
           onChange={formHandler.handleInputChange('password')}
-          leftIcon={FaKey}
+          leftIcon={LuKeyRound}
           iconColor="rgba(168, 221, 240, 0.6)"
           rightIcon={passwordRightIcon}
           onRightIconPress={() => formHandler.togglePasswordVisibility('password')}

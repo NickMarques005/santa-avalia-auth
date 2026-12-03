@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { AiOutlineClockCircle } from "react-icons/ai";
+import { LuClock } from "react-icons/lu";
 import styles from "./SessionExpiredModal.module.scss";
 import BaseModal from "../BaseModal/BaseModal";
 import BaseButton from "../../toggle/button/BaseButton";
@@ -26,7 +26,7 @@ export default function SessionExpiredModal({ onClose }: Props) {
       <div className={styles.container}>
         <div className={styles.content}>
           <div className={styles.icon}>
-            <AiOutlineClockCircle size={48} color="#cc3333" />
+            <LuClock size={48} color="#cc3333" />
           </div>
           <h2 className={styles.title}>
             Sua sessão expirou.

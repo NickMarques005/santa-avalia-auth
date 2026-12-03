@@ -1,4 +1,4 @@
-import { FaBriefcase, FaShield, FaStar } from "react-icons/fa6";
+import { LuBriefcase, LuShield, LuStar } from "react-icons/lu";
 import { RoleConfig } from "../types";
 
 export const ROLE_CONFIG: RoleConfig[] = [
@@ -6,21 +6,21 @@ export const ROLE_CONFIG: RoleConfig[] = [
     role: "avaliador",
     label: "Avaliador",
     description: "Visualiza e avalia projetos e colaboradores",
-    icon: FaStar,
+    icon: LuStar,
     colorClass: "avaliador",
   },
   {
     role: "gerente",
     label: "Gerente",
     description: "Gerencia equipes e acompanha resultados",
-    icon: FaBriefcase,
+    icon: LuBriefcase,
     colorClass: "gerente",
   },
   {
     role: "administrador",
     label: "Administrador",
     description: "Acesso total ao sistema e configurações",
-    icon: FaShield,
+    icon: LuShield,
     colorClass: "administrador",
   },
 ];

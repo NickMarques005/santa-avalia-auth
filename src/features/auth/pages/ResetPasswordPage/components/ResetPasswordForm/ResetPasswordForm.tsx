@@ -3,7 +3,7 @@ import styles from "./ResetPasswordForm.module.scss";
 import BaseButton from "@/shared/components/toggle/button/BaseButton";
 import { useResetPasswordFormHandling } from "./hooks/useResetPasswordFormHandling";
 import PasswordChangedSection from "../PasswordChangedSection";
-import { FaEyeSlash, FaLock } from "react-icons/fa6";
+import { LuEye, LuEyeOff, LuLock } from "react-icons/lu";
 
 const ResetPasswordForm = () => {
 
@@ -29,8 +29,8 @@ const ResetPasswordForm = () => {
     const passwordType = showPasswords.password ? "text" : "password";
     const confirmPasswordType = showPasswords.confirmPassword ? "text" : "password";
 
-    const passwordRightIcon = showPasswords.password ? FaEyeSlash : FaLock;
-    const confirmPasswordRightIcon = showPasswords.confirmPassword ? FaEyeSlash : FaLock;
+    const passwordRightIcon = showPasswords.password ? LuEyeOff : LuEye;
+    const confirmPasswordRightIcon = showPasswords.confirmPassword ? LuEyeOff : LuEye;
 
     return (
         <div className={styles.formContainer}>
@@ -47,7 +47,7 @@ const ResetPasswordForm = () => {
                         id="new-password"
                         type={passwordType}
                         placeholder="Nova Senha"
-                        leftIcon={FaLock}
+                        leftIcon={LuLock}
                         iconColor="#A29E9E"
                         value={password}
                         onChange={handleChangePassword}
@@ -64,7 +64,7 @@ const ResetPasswordForm = () => {
                         id="confirm-password"
                         type={confirmPasswordType}
                         placeholder="Repita a Nova Senha"
-                        leftIcon={FaLock}
+                        leftIcon={LuLock}
                         iconColor="#A29E9E"
                         value={confirmPassword}
                         onChange={handleChangeConfirmPassword}

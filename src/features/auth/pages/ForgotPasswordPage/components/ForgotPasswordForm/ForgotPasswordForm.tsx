@@ -4,7 +4,7 @@ import FormInputField from "@/shared/components/input/FormInputField";
 import images from "@/shared/utils/ui/images/images";
 import { ForgotPasswordFormProps } from "./types";
 import { useForgotPasswordFormHandling } from "./hooks/useForgotPasswordFormHandling";
-import { FaEnvelope } from "react-icons/fa6";
+import { LuMail } from "react-icons/lu";
 
 const ForgotPasswordForm = ({
     onSuccessEmailSend
@@ -42,7 +42,7 @@ const ForgotPasswordForm = ({
                         id="email"
                         type="email"
                         placeholder="Endereço de E-mail"
-                        leftIcon={FaEnvelope}
+                        leftIcon={LuMail}
                         iconColor="#A29E9E"
                         value={email}
                         onChange={handleChangeEmail}

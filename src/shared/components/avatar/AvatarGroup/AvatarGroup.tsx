@@ -1,6 +1,6 @@
 import { AvatarGroupProps } from "./types";
 import styles from "./AvatarGroup.module.scss";
-import { FaUserLarge } from "react-icons/fa6";
+import { LuUser } from "react-icons/lu";
 
 const AvatarGroup: React.FC<AvatarGroupProps> = ({
     members,
@@ -54,7 +54,7 @@ const AvatarGroup: React.FC<AvatarGroupProps> = ({
                                     height: size,
                                 }}
                             >
-                                <FaUserLarge size={size * 0.4} color="#fff" />
+                                <LuUser size={size * 0.4} color="#fff" />
                             </div>
                         )}
                     </div>

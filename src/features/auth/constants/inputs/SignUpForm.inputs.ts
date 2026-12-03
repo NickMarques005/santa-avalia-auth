@@ -1,5 +1,5 @@
 import { SignUpFormFieldKey } from "@/features/auth/types/authForm.types";
-import { FaAt, FaEnvelope, FaEye, FaEyeSlash, FaKey, FaUser } from "react-icons/fa6";
+import { LuAtSign, LuMail, LuEye, LuEyeOff, LuKeyRound, LuUser } from "react-icons/lu";
 import { IconType } from "react-icons/lib";
 
 export type SignUpFormInputConfig = {
@@ -19,31 +19,31 @@ export const signUpFormInputs: SignUpFormInputConfig[] = [
     id: "name",
     type: "text",
     placeholder: "Nome completo",
-    icon: FaUser,
+    icon: LuUser,
     key: "name",
   },
   {
     id: "username",
     type: "text",
     placeholder: "Nome de usuário",
-    icon: FaAt,
+    icon: LuAtSign,
     key: "username",
   },
   {
     id: "email",
     type: "email",
     placeholder: "Email",
-    icon: FaEnvelope,
+    icon: LuMail,
     key: "email",
   },
   {
     id: "password",
     type: "password",
     placeholder: "Senha",
-    icon: FaKey,
+    icon: LuKeyRound,
     iconRight: {
-      show: FaEye,
-      hide: FaEyeSlash,
+      show: LuEye,
+      hide: LuEyeOff,
     },
     key: "password",
   },
@@ -51,10 +51,10 @@ export const signUpFormInputs: SignUpFormInputConfig[] = [
     id: "confirm-password",
     type: "password",
     placeholder: "Confirmar senha",
-    icon: FaKey,
+    icon: LuKeyRound,
     iconRight: {
-      show: FaEye,
-      hide: FaEyeSlash,
+      show: LuEye,
+      hide: LuEyeOff,
     },
     key: "confirmPassword",
   },
