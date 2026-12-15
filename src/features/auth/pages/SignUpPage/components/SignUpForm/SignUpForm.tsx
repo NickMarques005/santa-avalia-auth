@@ -18,6 +18,7 @@ import { useGetRedirectResult } from "@/features/auth/hooks/redirect/useGetRedir
 import { useProviderRedirect } from "@/features/auth/hooks/redirect/useProviderRedirect";
 import { useResponsive } from "@/app/contexts/ui/ResponsiveContext";
 import { env } from "@/shared/config/env";
+import { useInstitutionalEmailHint } from "@/features/auth/services/api/getAccessPolicy";
 
 const SignUpForm = ({ userRole, isMobile }: SignUpFormProps) => {
   const signUpLogic = useSignUpHandler();
@@ -36,6 +37,7 @@ const SignUpForm = ({ userRole, isMobile }: SignUpFormProps) => {
   const inputIconColor = "#A29E9E";
 
   const roleLabel = USER_ROLE_LABEL[userRole ?? ""] ?? "funcionário";
+  const institutionalHint = useInstitutionalEmailHint("signUp", userRole);
 
   return (
     <BaseForm
@@ -46,7 +48,7 @@ const SignUpForm = ({ userRole, isMobile }: SignUpFormProps) => {
       <div className={styles.titleContainer}>
         <ExplanationBlock
           title="Crie sua conta"
-          subTitle={`Acesso como ${roleLabel} · Leva menos de um minuto`}
+          subTitle={`Acesso como ${roleLabel} · ${institutionalHint ?? "Leva menos de um minuto"}`}
           variant={isMobile ? "light" : "default"}
           align={"left"}
         />

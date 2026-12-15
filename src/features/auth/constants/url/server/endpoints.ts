@@ -10,5 +10,6 @@ export const AUTH_ENDPOINTS = {
   REQUEST_PASSWORD_RESET: "auth/password/request-reset",
   VALIDATE_RESET_PASSWORD_TOKEN: "auth/password/validate-token",
   CHANGE_PASSWORD: "auth/password/change",
-  GET_CUSTOM_TOKEN: "auth/token/custom"
+  GET_CUSTOM_TOKEN: "auth/token/custom",
+  ACCESS_POLICY: "auth/access-policy"
 };

@@ -15,6 +15,7 @@ import { useProviderRedirect } from '@/features/auth/hooks/redirect/useProviderR
 import { useGetRedirectResult } from '@/features/auth/hooks/redirect/useGetRedirectResult';
 import BaseForm from '@/shared/components/form/BaseForm';
 import { USER_ROLE_LABEL } from '@/shared/types/auth/userRole.types';
+import { useInstitutionalEmailHint } from '@/features/auth/services/api/getAccessPolicy';
 import { LuMail, LuEye, LuEyeOff, LuKeyRound } from 'react-icons/lu';
 
 const SignInForm = (props: SignInFormProps) => {
@@ -31,6 +32,7 @@ const SignInForm = (props: SignInFormProps) => {
   const isSignInLoading = signInLogic.signInLoading.loading || isProviderLoading;
 
   const roleLabel = USER_ROLE_LABEL[props.userRole ?? ""] ?? "funcionário";
+  const institutionalHint = useInstitutionalEmailHint('signIn', props.userRole);
   const passwordRightIcon = formHandler.showPasswords.password ? LuEye : LuEyeOff;
 
   return (
@@ -41,7 +43,7 @@ const SignInForm = (props: SignInFormProps) => {
       <div className={styles.titleContainer}>
         <ExplanationBlock
           title="Bem-vindo de volta"
-          subTitle={`Entrando como ${roleLabel}`}
+          subTitle={institutionalHint ? `Entrando como ${roleLabel} · ${institutionalHint}` : `Entrando como ${roleLabel}`}
           variant="light"
           size="lg"
           align="center"

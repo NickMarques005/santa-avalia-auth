@@ -38,17 +38,16 @@ export const useProviderAuthHandler = () => {
 
       if (!ssoResponse.success) {
         await firebaseAuthService.logoutFromFirebase();
-        console.error(
-          ssoResponse.error || `Erro ao realizar login.`
-        );
+        error(ssoResponse.error || `Erro ao realizar login.`);
         return;
       }
 
       navigateToDesktop();
     } catch (err) {
-      if (isDefaultRequestError(err)) return error(err.message);
-
-      if (err instanceof FirebaseError) {
+      // Recusa da API (ex.: regras de e-mail institucional) também encerra a sessão do Firebase.
+      if (isDefaultRequestError(err)) {
+        error(err.message);
+      } else if (err instanceof FirebaseError) {
         if (err.code === "auth/account-exists-with-different-credential") {
           error("Essa conta já está autenticada com outro provedor.");
         } else {
