@@ -57,7 +57,7 @@ cp .env.example .env.development
 | `.env.development` | URLs locais da API e do app principal |
 | `.env.production` | URLs de produção, usadas no `npm run build` |
 
-Cada variável está explicada no [`.env.example`](.env.example). Hosts, certificados HTTPS e os outros dois repositórios estão no [guia do ambiente local completo](https://github.com/NickMarques005/santa-avalia/blob/new-develop/docs/instalacao.md).
+Cada variável está explicada no [`.env.example`](.env.example). Hosts, certificados HTTPS e os outros dois repositórios estão no [guia do ambiente local completo](https://github.com/NickMarques005/santa-avalia/blob/main/docs/instalacao.md).
 
 ## Uso
 
